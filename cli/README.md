@@ -14,6 +14,8 @@ LitmusLab's cloud runner, so results match your cloud runs.
 Nothing listens on your machine. The tunnel is one outbound connection, and the CLI asks you before
 a run reaches each new port or host.
 
+The full guide is [Testing a Local App](https://litmus-lab.com/docs/testing-a-local-app).
+
 ## Getting started
 
 1. Run `npx @litmuslab/cli tunnel`. The first time, it signs you in through the browser.

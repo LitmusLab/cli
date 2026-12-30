@@ -1,0 +1,42 @@
+# Publishes @litmuslab/cli to npm, with provenance, when a v* tag is pushed. The tag must match
+# cli/package.json's version (v0.1.0 for 0.1.0).
+#
+# npm accepts this workflow as a trusted publisher (set on the package's settings page on
+# npmjs.com), so no npm token is stored here. If an NPM_TOKEN secret is set, it's used instead,
+# for a first publish before the package exists.
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  id-token: write   # provenance and trusted publishing both sign with GitHub's OIDC token
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      # Trusted publishing needs npm 11.5.1 or newer; Node 22 ships with npm 10
+      - run: npm install -g npm@11
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check the tag matches the package version
+        run: |
+          version="v$(node -p "require('./cli/package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "The tag is $GITHUB_REF_NAME, but cli/package.json says $version." >&2
+            exit 1
+          fi
+      - name: Publish
+        working-directory: cli
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --provenance --access public

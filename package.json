@@ -1,0 +1,14 @@
+{
+  "name": "litmuslab-cli-repo",
+  "private": true,
+  "description": "Source of the @litmuslab/cli npm package, copied from LitmusLab's monorepo",
+  "workspaces": [
+    "tunnel",
+    "cli"
+  ],
+  "scripts": {
+    "build": "npm run build -w cli",
+    "typecheck": "npm run typecheck -w cli",
+    "test": "npm test -w cli"
+  }
+}

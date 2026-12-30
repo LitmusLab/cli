@@ -1,0 +1,18 @@
+{
+  "name": "litmus-lab-tunnel",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The parts of the LitmusLab tunnel the CLI uses: its protocol and the CLI side of the link",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "ws": "8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5"
+  }
+}

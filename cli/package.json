@@ -1,0 +1,50 @@
+{
+  "name": "@litmuslab/cli",
+  "version": "0.1.0",
+  "description": "The LitmusLab CLI: open a tunnel so test runs you start in LitmusLab can reach apps on this machine",
+  "keywords": [
+    "litmuslab",
+    "tunnel",
+    "localhost",
+    "testing",
+    "ai-testing",
+    "cli"
+  ],
+  "homepage": "https://litmus-lab.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LitmusLab/cli.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/LitmusLab/cli/issues"
+  },
+  "license": "MIT",
+  "bin": {
+    "litmuslab": "dist/litmuslab.js"
+  },
+  "files": [
+    "dist/litmuslab.js",
+    "dist/THIRD_PARTY_LICENSES.txt"
+  ],
+  "engines": {
+    "node": ">=22.15"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "dev": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test --test-force-exit 'test/**/*.test.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "esbuild": "0.28.1",
+    "litmus-lab-tunnel": "*",
+    "tsx": "^4.7.2",
+    "typescript": "^5.4.5"
+  }
+}
